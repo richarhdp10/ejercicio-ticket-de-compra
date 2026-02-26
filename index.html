@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor Simple de Conceptos</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: white; 
+            color: black; 
+            padding: 50px; 
+        }
+
+        /* Controles superiores */
+        .entrada { 
+            margin-bottom: 40px; 
+        }
+
+        input { 
+            font-family: Arial, sans-serif; 
+            border: 1px solid black; 
+            background: white;
+            color: black;
+            padding: 5px; 
+            margin-right: 5px; 
+            outline: none;
+        }
+
+        button { 
+            font-family: Arial, sans-serif; 
+            border: 1px solid black; 
+            background: white; 
+            color: black;
+            padding: 5px 20px; 
+            cursor: pointer; 
+        }
+
+        button:active {
+            background-color: black;
+            color: white;
+        }
+
+        /* Contenedor de conceptos */
+        #contenedor-cajas { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 15px; 
+            margin-bottom: 40px; 
+        }
+
+        /* Estilo de la caja de concepto solicitado */
+        .caja { 
+            border: 1px solid black; 
+            padding: 15px; 
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* Sección de suma total */
+        .pie-pagina { 
+            font-size: 22px; 
+            font-weight: bold; 
+            border-top: 1px solid black; 
+            padding-top: 15px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="entrada">
+        <input type="text" id="nombreConcepto" placeholder="Concepto">
+        <input type="number" id="valorConcepto" placeholder="Cantidad">
+        <button onclick="agregar()">Añadir</button>
+    </div>
+
+    <div id="contenedor-cajas">
+        </div>
+
+    <div class="pie-pagina">
+        TOTAL: <span id="suma">0</span>
+    </div>
+
+    <script>
+        let acumulado = 0;
+
+        function agregar() {
+            const inputNom = document.getElementById('nombreConcepto');
+            const inputVal = document.getElementById('valorConcepto');
+            
+            const nombre = inputNom.value;
+            const valor = parseFloat(inputVal.value);
+
+            if (nombre !== "" && !isNaN(valor)) {
+                // Crear caja
+                const div = document.createElement('div');
+                div.className = 'caja';
+                div.innerHTML = nombre + "<br>" + valor;
+                
+                document.getElementById('contenedor-cajas').appendChild(div);
+
+                // Sumar
+                acumulado += valor;
+                document.getElementById('suma').innerText = acumulado;
+
+                // Limpiar
+                inputNom.value = "";
+                inputVal.value = "";
+                inputNom.focus();
+            }
+        }
+    </script>
+
+</body>
+</html>
